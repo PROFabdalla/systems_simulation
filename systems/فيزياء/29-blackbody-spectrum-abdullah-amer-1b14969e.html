@@ -1,0 +1,108 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'"><title>طيف الجسم الأسود | أستاذ عبد الله عامر</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;font-family:Arial,Tahoma,sans-serif}body{display:grid;place-items:center;overflow:hidden}body.light{background:#eee}#frame{position:absolute;left:50%;top:50%;transform-origin:center;color:white;--bg:#000;--fg:#fff;--accent:#ffff00;--frame:#aaa;--trace:#ff6000}.light #frame{--bg:#fff;--fg:#191919;--accent:#735700;--trace:#bf4800;--frame:#666}#lab{position:relative;overflow:hidden;background:var(--bg);color:var(--fg)}#figure{display:block;position:absolute;inset:0;width:100%;height:100%;font-family:inherit;touch-action:none}footer{height:56px;border-top:1px solid #b8b8b8;background:#fff;color:#111;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:22px;white-space:nowrap}.brand{font-size:16px;display:flex;gap:8px;align-items:center}button{font:inherit;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,[role=slider]:focus-visible{outline:3px solid #31a8ff;outline-offset:3px}button:disabled{cursor:default;opacity:.43}input{accent-color:#47aaff}#settings{border:0;background:transparent;color:#171717;font-size:27px;line-height:1;border-right:1px solid #aaa;padding:2px 9px 2px 0}.zoom{position:absolute;display:flex;gap:10px}.zoom button{width:41px;height:35px;border:1px solid #7799ae;border-radius:5px;display:grid;place-items:center;background:linear-gradient(#e4f3ff,#85bcea);color:#14222c;box-shadow:inset 0 -2px 2px #0004}.zoom button span{display:block;position:relative;font-size:19px;font-weight:bold;line-height:14px;width:19px;height:19px;background:white;border-radius:100%;border:2px solid black;transform:translate(-2px,-2px)}.zoom button span:after{content:'';position:absolute;transform:rotate(45deg);width:9px;height:3px;border-radius:2px;top:15px;left:12px;background:#111}#panel,#legend{position:absolute;width:148px;border:1px solid var(--frame);border-radius:11px;padding:12px;background:var(--bg);color:var(--fg);font-size:14px}#panel label{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-height:31px;cursor:pointer;white-space:nowrap;flex-direction:row-reverse}#panel input{margin:0;width:18px;height:18px}#panel output{width:100%;border:1px solid #b61111;background:#646464;color:#fff;text-align:center;font-variant-numeric:tabular-nums;margin-top:8px;padding:4px 2px}#panel output:not([hidden]){display:block}.buttons{display:flex;justify-content:center;gap:12px;margin-top:11px;padding-top:12px;border-top:1px solid var(--frame)}.buttons button{width:44px;height:35px;padding:3px;border:1px solid #c1a600;border-radius:4px;background:linear-gradient(#fff897,#ffd700)}.buttons button:disabled{background:#fff;border-color:#bbb;opacity:.85}.buttons svg{width:100%;height:100%}#legend div{display:flex;gap:8px;align-items:center;min-height:29px;font-size:16px}#legend svg{width:53px;height:24px;flex:none}#reset{position:absolute;color:white;border:2px solid #f0a043;border-radius:50%;background:radial-gradient(circle at 30% 20%,#ffdaa5,#ff9327 50%,#cc580c 93%);width:45px;height:45px;font-size:39px;font-weight:bold;line-height:35px;padding:0 0 3px;text-shadow:0 1px 2px #99622b}#thermoInput,#probeInput{position:absolute;touch-action:none}#thermoInput{cursor:ns-resize}#probeInput{cursor:ew-resize}dialog{max-width:90vw;border:1px solid #aaa;border-radius:12px;padding:15px 22px;background:#fff;color:#171717}dialog::backdrop{background:#0008}dialog h2{margin:0 0 15px}dialog form{margin-top:18px}dialog button{padding:5px 20px;border:1px solid #888;background:#eee;color:#171717;border-radius:5px}.portrait footer{height:55px;font-size:19px}.portrait .brand{font-size:14px}
+html,body{position:fixed;inset:0;overflow:hidden}#frame{position:fixed}#figure{pointer-events:none}#panel label{display:grid;grid-template-columns:18px minmax(0,1fr);direction:ltr;text-align:left;justify-items:start;font-size:13px}#panel input{appearance:none;border:1.7px solid var(--fg);border-radius:3px;color:var(--fg);width:18px;height:18px;position:relative}#panel input:checked::after{content:'✓';font:700 24px Arial;position:absolute;top:-8px;left:1px}.portrait #legend div{min-height:23px;font-size:14px}.portrait #legend svg{height:21px}
+</style></head>
+<body><main id="frame"><div id="lab"><svg id="figure" role="img" aria-label="الرسم البياني للطيف، وميزان الحرارة، ولون الجسم الأسود"></svg>
+<div id="yz" class="zoom"><button id="ym" title="تصغير مقياس الكثافة الطيفية" aria-label="تصغير مقياس الكثافة الطيفية"><span>−</span></button><button id="yp" title="تكبير مقياس الكثافة الطيفية" aria-label="تكبير مقياس الكثافة الطيفية"><span>+</span></button></div>
+<div id="xz" class="zoom"><button id="xm" title="تصغير مقياس الطول الموجي" aria-label="تصغير مقياس الطول الموجي"><span>−</span></button><button id="xp" title="تكبير مقياس الطول الموجي" aria-label="تكبير مقياس الطول الموجي"><span>+</span></button></div>
+<section id="panel" dir="rtl" aria-label="خيارات الرسم البياني"><label><input id="values" type="checkbox">قيم الرسم البياني</label><label><input id="labels" type="checkbox">التصنيفات</label><label><input id="fill" type="checkbox">الشدة</label><output id="total" dir="ltr" hidden></output><div class="buttons" dir="ltr"><button id="save" title="حفظ المنحنى للمقارنة" aria-label="حفظ المنحنى للمقارنة"><svg aria-hidden="true" viewBox="0 0 36 28"><path d="M2 7h7l3-5h12l3 5h7v19H2z" fill="#13100b"/><circle cx="18" cy="16" r="7" fill="none" stroke="#ffe44b" stroke-width="3"/></svg></button><button id="clear" title="مسح المنحنيات المحفوظة" aria-label="مسح المنحنيات المحفوظة"><svg aria-hidden="true" viewBox="0 0 36 28"><path d="m3 18 14-15h16v7L19 25H3z" fill="#f8f8f8" stroke="#8e8e8e" stroke-width="1.3"/><path d="M3 18h16v7M19 18 33 3" fill="none" stroke="#aaa" stroke-width="1.2"/></svg></button></div></section>
+<div id="legend" aria-label="المنحنيات المحفوظة" hidden></div>
+<div id="thermoInput" role="slider" tabindex="0" aria-label="درجة حرارة الجسم الأسود" aria-orientation="vertical"></div><div id="probeInput" role="slider" tabindex="0" aria-label="الطول الموجي للمؤشر" aria-orientation="horizontal" hidden></div><button id="reset" title="إعادة الضبط" aria-label="إعادة الضبط">⟳</button>
+</div><footer><span>طيف الجسم الأسود</span><span class="brand"><button id="settings" title="الإعدادات" aria-label="الإعدادات">⚙</button>أستاذ عبد الله عامر</span></footer></main>
+<dialog id="options" dir="rtl"><h2>الإعدادات</h2><label><input id="projector" type="checkbox">وضع العرض بخلفية فاتحة</label><form method="dialog"><button>تم</button></form></dialog><script>const BB=(()=>{
+  const h=6.62607015e-34,c=299792458,k=1.380649e-23,sigma=5.670374419e-8;
+  const minimum=200,maximum=11000;
+  const clamp=(v,l,u)=>Math.min(Math.max(v,l),u);
+  function spectrum(T,micrometers){
+    if(T<=0||micrometers<=0)return 0;
+    const L=micrometers*1e-6,z=h*c/(L*k*T);
+    return z>700?0:2*Math.PI*h*c*c/(L**5*Math.expm1(z))*1e-12;
+  }
+  const peak=T=>2897.771955/T, intensity=T=>sigma*T**4;
+  function color(T){
+    const palette=[[200,[0,0,0]],[1100,[47,0,0]],[1900,[161,40,8]],[3000,[240,145,62]],[4300,[255,207,146]],[5800,[224,255,255]],[8500,[152,198,255]],[11000,[107,167,253]]];
+    for(let i=1;i<palette.length;i++)if(T<=palette[i][0]){const [u,a]=palette[i-1],[v,b]=palette[i],q=clamp((T-u)/(v-u),0,1);return a.map((x,j)=>Math.round(x+(b[j]-x)*q));}
+    return palette.at(-1)[1];
+  }
+  return {spectrum,peak,intensity,color,clamp,minimum,maximum};
+})();
+if(typeof module!=='undefined')module.exports=BB;
+</script><script>const $=id=>document.getElementById(id);
+const {spectrum,peak,intensity,color,minimum,maximum,clamp}=BB;
+const xRanges=[.375,.75,1.5,3,6,12,24,48,96],yRanges=[.000256,.00128,.0064,.032,.16,.8,4,20,100,500,2500,12500];
+const base=()=>({temperature:5800,xi:3,yi:8,values:false,labels:false,fill:false,saved:[],wavelength:null,projector:false});
+let S=base(),G,scale;
+const D={w:1200,h:654,l:178,r:762,t:131,b:554,tx:1074,top:71,bot:497,p:[767,23],legend:[767,259],xz:[725,593],yz:[114,58],reset:[1086,598],star:[527,53],rgb:[315,368,421,53],vert:true};
+const P={w:550,h:910,l:77,r:506,t:146,b:448,tx:361,top:601,bot:846,p:[32,550],legend:[32,773],xz:[414,487],yz:[28,67],reset:[482,849],star:[314,64],rgb:[155,201,247,67],vert:false};
+const fg='var(--fg)',hi='var(--accent)',trace='var(--trace)';
+const x=z=>G.l+(G.r-G.l)*z/xRanges[S.xi], y=z=>G.b-(G.b-G.t)*z/yRanges[S.yi];
+const ty=t=>G.bot-(G.bot-G.top)*(t-minimum)/(maximum-minimum);
+const a=(tag,attr='',inside='')=>`<${tag} ${attr}>${inside}</${tag}>`;
+const line=(x1,y1,x2,y2,stroke=fg,width=1,extras='')=>a('line',`x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${extras}`);
+const rect=(x,y,w,h,fill,other='')=>a('rect',`x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${other}`);
+const circle=(x,y,r,fill,other='')=>a('circle',`cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${other}`);
+const text=(x,y,s,size=16,anchor='middle',fill=fg,other='')=>a('text',`x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${fill}" ${other}`,s);
+const path=(d,stroke,sw,fill='none',other='')=>a('path',`d="${d}" stroke="${stroke}" stroke-width="${sw}" fill="${fill}" ${other}`);
+function move(id,x,y,w,h){Object.assign($(id).style,{left:x+'px',top:y+'px',...(w==null?{}:{width:w+'px'}),...(h==null?{}:{height:h+'px'})});}
+function resize(){const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;G=vw/vh<1.06?P:D;scale=Math.min(vw/G.w,vh/(G.h+56));$('frame').classList.toggle('portrait',G===P);$('frame').style.width=G.w+'px';$('frame').style.transform=`translate(-50%,-50%) scale(${scale})`;$('lab').style.height=G.h+'px';$('figure').setAttribute('viewBox',`0 0 ${G.w} ${G.h}`);for(const key of ['xz','yz','reset','legend'])move(key,...G[key]);move('panel',...G.p);move('thermoInput',G.tx-13,G.top-17,80,G.bot-G.top+36);move('probeInput',G.l-5,G.t-2,G.r-G.l+10,G.b-G.t+12);render();}
+function curve(T){const max=xRanges[S.xi];const steps=730;const min=.001;const end=Math.min(max,Math.max(peak(T)*2,Math.min(10,max)));let d='M'+G.l+' '+G.b;for(let i=0;i<=steps;i++){const l=i<560?min+(end-min)*i/559:end+(max-end)*(i-559)/(steps-559);d+=`L${x(l).toFixed(2)} ${Math.max(-20000,y(spectrum(T,l))).toFixed(2)}`;}return d;}
+const bandStops=['#39083a','#5200a2','#2600ef','#004bff','#00c4f8','#00d900','#9ce500','#f7eb00','#ff8f00','#ed2000','#8b0900','#390100'];
+const sets=['#888','#888'];
+const dashes=j=>j===1?'stroke-dasharray="5 4"':'';
+function render(){
+  const {l,r,t,b,tx,top,bot}=G, T=S.temperature, lx=xRanges[S.xi],ly=yRanges[S.yi], live=curve(T), at=clamp(S.wavelength??peak(T),.001,lx);
+  const rad=spectrum(T,at), ax=x(at), ay=clamp(y(rad),t,b);const off=(S.wavelength??peak(T))>lx;
+  const defs=`<defs><clipPath id="clipPlot">${rect(l,t,r-l,b-t+1,'white')}</clipPath><linearGradient id="rainbow">${bandStops.map((c,i)=>`<stop offset="${i/(bandStops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient><linearGradient id="mercury"><stop stop-color="#751212"/><stop offset=".43" stop-color="#e74b4b"/><stop offset=".67" stop-color="#ff8989"/><stop offset="1" stop-color="#ae2828"/></linearGradient><radialGradient id="bulb" cx="40%" cy="38%"><stop stop-color="#e37777"/><stop offset=".67" stop-color="#a92525"/><stop offset="1" stop-color="#440b0b"/></radialGradient><linearGradient id="knob"><stop stop-color="#4dc5f1"/><stop offset="1" stop-color="#166c8e"/></linearGradient></defs>`;
+  let art=defs;
+  const tick=lx<=1.5?.1:lx<=6?.1:lx<=12?.1:lx<=24?.2:.5;
+  let plot=rect(x(.38),t,x(.78)-x(.38),b-t,'url(#rainbow)');
+  if(S.fill)plot+=path(`${live}L${r} ${b}Z`,'none',0,S.projector?'#697481':'#9c9c9c','opacity=".46"');
+  for(let j=1;tick*j<lx+.00001;j++){const xx=x(tick*j);plot+=line(xx,b,xx,b-(j%5===0?20:9),fg,j%5===0?1:.75);}
+  for(let j=S.saved.length-1;j>=0;j--)plot+=path(curve(S.saved[j]),sets[j],4,'none',`stroke-linejoin="round" ${dashes(j)}`);
+  if(!S.saved.includes(T))plot+=path(live,trace,4.9,'none','stroke-linejoin="round"');else {plot+=path(live,trace,5.3);plot+=path(live,sets[S.saved.indexOf(T)],3.3);}
+  art+=line(l,t,l,b,fg,3)+line(l,b,r,b,fg,3)+line(l-1,t,l+8,t,fg,3)+line(r,b-6,r,b,fg,3)+a('g','clip-path="url(#clipPlot)"',plot);
+  art+=text(l-1,t-8,ly,22,'end')+text(l-1,b+23,'0',22,'end')+text(r+1,b+23,lx,22,'start');
+  art+=text((l+r)/2,b+60,'‫الطول الموجي (‪µm‬)‬',23)+text((l+r)/2,b+85,'1 µm = 1000 nm',16)+text(G.vert?87:24,(t+b)/2,'‫كثافة القدرة الطيفية (‪MW/m²/µm‬)‬',G.vert?22:19,'middle',fg,`transform="rotate(-90 ${G.vert?87:24} ${(t+b)/2})"`);
+  if(S.labels){art+=line(l,t,r,t,fg,1);
+    for(const [start,end,name] of [[0,.38,'فوق البنفسجي'],[.38,.78,'الطيف المرئي'],[.78,lx,'تحت الحمراء']]){
+      if(start>=lx)continue;const edge=x(start),endX=x(Math.min(lx,end)),space=endX-edge;
+      art+=line(edge,t-4,edge,t+5,fg,1);if(space>52)art+=text((edge+endX)/2,t-5,name,space>92?15:11);}}
+  if(S.values&&!off){
+    const dash='stroke-dasharray="4 4"';art+=line(ax,ay,ax,b,hi,1,dash)+line(l,ay,ax,ay,hi,1,dash)+text(ax,b+22,at.toFixed(3),18,'middle',hi)+text(l-7,Math.max(t+17,ay+(ay===t?0:6)),rad<.01&&rad>0?rad.toExponential(1):rad.toFixed(2),rad>=1000?14:17,'end',hi);
+    if(rad<=ly){art+=circle(ax,ay,5.6,'#fff','stroke="#666" stroke-width=".4"');if(S.wavelength===null){art+=path(`M${ax-37} ${ay}l13 -6v3h9v6h-9v3Z`,'#163c0b',1,'#6acb67')+path(`M${ax+37} ${ay}l-13 -6v3h-9v6h9v3Z`,'#163c0b',1,'#6acb67');}}
+  }
+  const [sx,sy]=G.star,[red,green,blue]=color(T),clr=`rgb(${red},${green},${blue})`,sz=(G.vert?1:.75),sr=sz*(T<750?0:clamp(17+T*.0099,30,108));
+  if(sr>0){const pts=Array.from({length:18},(_,i)=>{let ang=Math.PI*i/9-Math.PI/2,r=(i%2===0?36:21)*sz;return `${sx+Math.cos(ang)*r},${sy+Math.sin(ang)*r}`;}).join(' ');art+=circle(sx,sy,sr,clr,'opacity=".42"')+a('polygon',`points="${pts}" fill="${clr}" ${S.projector?'stroke="#567385" stroke-width=".7"':''}`);}
+  const lights=[['أزرق',.46,'0,0,255'],['أخضر',.54,'0,255,0'],['أحمر',.66,'255,0,0']];
+  const ints=lights.map(l=>spectrum(T,l[1]));const brightest=Math.max(...ints,1e-7);
+  lights.forEach(([name,,rgb],j)=>{const xx=G.rgb[j], yy=G.rgb[3];const glow=T<750?0:Math.min(1,Math.pow(ints[j]/brightest,2.05)*1.33)*Math.min(1,(T-650)/2100);art+=circle(xx,yy,G.vert?16:13,`rgba(${rgb},${glow})`)+text(xx,yy+(G.vert?43:32),name,G.vert?19:16);});
+  const py=ty(T), end=bot+13;
+  art+=a('g','',text(tx,top-44,'درجة حرارة الجسم الأسود',G.vert?13:14)+text(tx,top-14,`${T} K`,23,'middle',hi,'font-weight="bold"')+path(`M${tx-10} ${end-7}V${top+10}a10 10 0 0 1 20 0V${end-7}` ,fg,3,'none')+rect(tx-7,py,14,end-py,'url(#mercury)','rx="4"')+circle(tx,end,18,'url(#bulb)',`stroke="${fg}" stroke-width="3"`));
+  const references=[[10000,'الشعرى اليمانية أ'],[5800,'الشمس'],[3000,'المصباح الكهربائي'],[250,'الأرض']];
+  for(let a=500;a<maximum;a+=500){const yy=ty(a);art+=line(tx-10,yy,tx-(a%1000===0?0:6),yy,fg,2);}
+  for(const [temp,label] of references){const yy=ty(temp);art+=line(tx-22,yy,tx,yy,fg,3)+text(tx-31,yy+5,label,label==='الشمس'||label==='الأرض'?19:15,'end');}
+  art+=line(tx+15,py,tx+29,py,fg,1,'stroke-dasharray="3 3"')+path(`M${tx+29} ${py}l27 -13v26Z`,fg,1.1,'url(#knob)');
+  if(T===5800)art+=path(`M${tx+43} ${py-42}l-7 14h4v10h6v-10h4Z M${tx+43} ${py+42}l-7 -14h4v-10h6v10h4Z`,'none',0,'#68cd65');
+  $('figure').innerHTML=art;
+  for(const key of ['values','labels','fill','projector'])$(key).checked=S[key];$('total').hidden=!S.fill;
+  const [mant,exp]=intensity(T).toExponential(2).split('e');$('total').innerHTML=`${mant} × 10<sup>${Number(exp)}</sup> W/m²`;
+  $('legend').hidden=!S.saved.length;
+  if(S.saved.length){$('legend').innerHTML=[T,...S.saved].map((v,j)=>`<div><svg viewBox="0 0 53 24" aria-hidden="true">${path('M1 20C11 20 11 3 18 4s15 15 34 15',j===0?trace:sets[j-1],3.2,'none',j>0?dashes(j-1):'')}</svg><bdi>${v} K</bdi></div>`).join('');if(G===P)move('legend',G.legend[0],S.fill?775:735);}
+  $('clear').disabled=!S.saved.length;$('save').disabled=S.saved[0]===T;
+  for(const [prefix,index,list] of [['x',S.xi,xRanges],['y',S.yi,yRanges]]){$(prefix+'p').disabled=index<=0;$(prefix+'m').disabled=index>=list.length-1;}
+  $('probeInput').hidden=!S.values||off;
+  for(const [id,min,max,v,label] of [['thermoInput',minimum,maximum,T,`${T} كلفن`],['probeInput',.001,lx,at.toFixed(3),`${at.toFixed(3)} ميكرومتر، ${rad.toPrecision(3)} ميغاواط لكل متر مربع لكل ميكرومتر`]]){const el=$(id);for(const [k,val] of [['min',min],['max',max],['now',v],['text',label]])el.setAttribute('aria-value'+k,val);}
+}
+function temperature(t,byPointer=false){let n=clamp(Math.round(t/50)*50,minimum,maximum);if(byPointer)for(const q of [10000,5800,3000,300])if(Math.abs(t-q)<40)n=q;if(n!==S.temperature){S.temperature=n;S.wavelength=null;}render();}
+function point(x,y){const box=$('lab').getBoundingClientRect();return {x:(x-box.left)/scale,y:(y-box.top)/scale};}
+function drag(id,onPoint,onKey){const el=$(id);let captured=null;el.addEventListener('pointerdown',e=>{if(e.button!==0)return;captured=e.pointerId;el.setPointerCapture(captured);onPoint(point(e.clientX,e.clientY));});el.addEventListener('pointermove',e=>{if(captured===e.pointerId)onPoint(point(e.clientX,e.clientY));});for(const name of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(name,e=>{if(captured===e.pointerId)captured=null;});el.addEventListener('keydown',e=>{if(onKey(e.key))e.preventDefault();});}
+drag('thermoInput',p=>temperature(maximum-(p.y-G.top)*(maximum-minimum)/(G.bot-G.top),true),key=>{const steps={ArrowUp:50,ArrowRight:50,ArrowDown:-50,ArrowLeft:-50,PageUp:500,PageDown:-500};if(key in steps)temperature(S.temperature+steps[key]);else if(key==='Home')temperature(minimum);else if(key==='End')temperature(maximum);else return false;return true;});
+function wavelength(w){S.wavelength=clamp(w,.001,xRanges[S.xi]);render();}
+drag('probeInput',p=>wavelength((p.x-G.l)/(G.r-G.l)*xRanges[S.xi]),key=>{let at=S.wavelength??peak(S.temperature),dx=Math.max(.001,xRanges[S.xi]/120);switch(key){case 'ArrowRight':wavelength(at+dx);break;case 'ArrowLeft':wavelength(at-dx);break;case 'Home':wavelength(.001);break;case 'End':wavelength(xRanges[S.xi]);break;default:return false;}return true;});
+for(const id of ['values','labels','fill','projector'])$(id).addEventListener('change',()=>{S[id]=$(id).checked;if(id==='projector')document.body.classList.toggle('light',S.projector);if(id==='values'&&S.values)S.wavelength=null;render();});
+for(const [prefix,index,list] of [['x','xi',xRanges],['y','yi',yRanges]])for(const [suffix,change] of [['p',-1],['m',1]])$(prefix+suffix).addEventListener('click',()=>{S[index]=clamp(S[index]+change,0,list.length-1);if(S.wavelength>xRanges[S.xi])S.wavelength=null;render();});
+$('save').addEventListener('click',()=>{S.saved=[S.temperature,...S.saved.filter(v=>v!==S.temperature)].slice(0,sets.length);render();});
+$('clear').addEventListener('click',()=>{S.saved=[];render();});
+$('reset').addEventListener('click',()=>{const pref=S.projector;S=base();S.projector=pref;render();});
+$('settings').addEventListener('click',()=>$('options').showModal());
+window.addEventListener('resize',resize);resize();
+</script></body></html>

@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>محاكي العلوم | الأستاذ عبدالله عامر</title>
+<style>
+  :root{
+    --ink:#12332c; --muted:#5f7a72; --teal:#146456; --deep:#0d3d34;
+    --mint:#e7f5ed; --line:#d8e9e0; --gold:#e6b34c; --paper:#f5faf7;
+    --shadow:0 10px 30px rgba(12,58,48,.09);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink); background:var(--paper);
+    font-family:Tahoma,"Segoe UI",Arial,sans-serif; line-height:1.6;
+  }
+  button,input,select{font:inherit}
+  a{color:inherit}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;overflow:hidden;color:#eafaf2;
+    background:linear-gradient(125deg,#0c352d 0%,#125243 55%,#176b59 100%);
+    padding:34px 20px 70px;
+  }
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .hero:before{width:430px;height:430px;left:-120px;top:-190px;border:1px solid rgba(255,255,255,.09);box-shadow:0 0 0 46px rgba(255,255,255,.025),0 0 0 92px rgba(255,255,255,.018)}
+  .hero:after{width:320px;height:320px;right:-90px;bottom:-210px;background:radial-gradient(circle,rgba(230,179,76,.16),transparent 70%)}
+  .hero-inner{position:relative;z-index:1;max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#d8f5e7}
+  .eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  h1{font-size:clamp(31px,5vw,50px);line-height:1.15;margin:13px 0 7px;font-weight:800}
+  .hero p{margin:0;color:#c3e8d8;font-size:14px;max-width:560px}
+  .hero-stats{display:flex;gap:11px;margin-top:20px;flex-wrap:wrap}
+  .stat{display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
+  .stat strong{font-size:21px;color:#ffdd9a;line-height:1}
+  .stat span{font-size:12px;color:#d3ecdf}
+  .atom{flex:none;width:124px;height:124px;opacity:.92}
+
+  /* ===== Layout ===== */
+  main{max-width:1180px;margin:-40px auto 0;padding:0 20px 60px;position:relative;z-index:2}
+  .layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:16px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px}
+
+  /* ===== Sidebar ===== */
+  .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .side-head h2{margin:0;font-size:15px;font-weight:800}
+  .mini{border:1px solid var(--line);background:#f5fbf7;color:#226252;cursor:pointer;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800;min-height:36px}
+  .mini:hover{background:#e6f5ec}
+  .mini.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .quick{display:grid;gap:6px;margin-bottom:12px}
+  .quick button{
+    border:1px solid var(--line);background:#fff;color:#34645a;cursor:pointer;border-radius:10px;
+    padding:9px 11px;font-size:12.5px;font-weight:800;text-align:right;min-height:42px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .quick button:hover{background:#f0faf4}
+  .quick button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .quick small{opacity:.75;font-size:11px}
+  .cat-title{font-size:11px;color:var(--muted);font-weight:800;margin:14px 3px 7px}
+  .cat-list{display:grid;gap:5px;max-height:360px;overflow:auto;padding-left:2px}
+  .cat-row{
+    border:1px solid transparent;background:#f7fbf8;border-radius:10px;padding:8px 10px;
+    font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;
+  }
+  .cat-row:hover{background:#ecf7f0}
+  .cat-row.on{background:#e3f5ea;border-color:#a9d5bf;color:#0f5b49;font-weight:800}
+  .cat-row .ic{font-size:16px}
+  .cat-row .nm{flex:1}
+  .cat-row .n{font-size:10.5px;color:#7b9a90}
+  .cat-row input{accent-color:var(--teal);width:16px;height:16px;cursor:pointer}
+  .manage{margin-top:13px;border-top:1px dashed var(--line);padding-top:12px}
+  .add-row{display:flex;gap:6px}
+  .add-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 9px;font-size:12px;outline:0}
+  .add-row button{border:0;border-radius:9px;background:var(--teal);color:#fff;font-weight:800;cursor:pointer;padding:0 12px;font-size:12px}
+  .manage-list{display:grid;gap:5px;margin-top:9px}
+  .manage-row{display:flex;align-items:center;gap:5px;background:#f8fbf9;border:1px solid var(--line);border-radius:9px;padding:5px 6px;font-size:11.5px}
+  .manage-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .manage-row button{border:1px solid var(--line);background:#fff;color:#2c6657;border-radius:7px;cursor:pointer;min-width:28px;height:28px;font-size:12px;font-weight:800;padding:0 5px}
+  .manage-row button.del{color:#a13a3a}
+  .manage-row button:hover{background:#eaf6ef}
+
+  /* ===== Content ===== */
+  .content{min-width:0}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:0 11px;background:#fbfefc;min-height:42px;min-width:210px;flex:1;max-width:310px}
+  .search svg{width:16px;height:16px;flex:none;color:#7d9a90}
+  .search input{border:0;outline:0;background:transparent;width:100%;font-size:12.5px;color:var(--ink)}
+  .sortbox{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#486e64}
+  .sortbox select{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 8px;font-size:12px;color:#255e4f;min-height:42px;cursor:pointer}
+  .tip{margin-top:11px;display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#6b5a35;background:#fff8e8;border:1px solid #f0dfb6;border-radius:12px;padding:10px 12px}
+  .tip b{color:#8a6a20}
+  .section-head{display:flex;align-items:baseline;gap:11px;margin:24px 3px 13px;flex-wrap:wrap}
+  .section-head h2{margin:0;font-size:19px;font-weight:800}
+  .section-head span{font-size:12px;color:var(--muted)}
+  .fav-title{display:flex;align-items:center;gap:8px;margin:20px 3px 12px}
+  .fav-title h2{margin:0;font-size:19px;font-weight:800;color:#9a6b12}
+  .fav-title span{font-size:11px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+  .card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 4px 16px rgba(12,58,48,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;display:flex;flex-direction:column;gap:9px;min-height:260px}
+  .card:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(12,58,48,.13);border-color:#a9d5c2}
+  .card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
+  .card-thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer}
+  .card-thumb iframe{position:absolute;top:0;left:0;width:400%;height:400%;transform:scale(.25);transform-origin:top left;border:0;pointer-events:none;background:#fff}
+  .card-thumb .thumb-fallback{font-size:36px;opacity:.75}
+  .subcat-list{display:grid;gap:3px;padding-right:18px;margin:2px 0 6px}
+  .subcat-row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;font-size:11.5px;cursor:pointer;background:#f9fcfa;border:1px solid transparent}
+  .subcat-row:hover{background:#ecf7f0}
+  .subcat-row.on{background:#e3f5ea;border-color:#a9d5bf;color:#0f5b49;font-weight:800}
+  .subcat-row input{accent-color:var(--teal);width:14px;height:14px;cursor:pointer}
+  .subcat-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .subcat-row .del-sub{border:0;background:transparent;color:#a13a3a;cursor:pointer;font-size:11px;padding:0 3px;opacity:.65}
+  .subcat-row .del-sub:hover{opacity:1}
+  .cat-add-sub{border:1px dashed #b9d9c8;background:transparent;color:#2b6b5a;border-radius:7px;font-size:10.5px;padding:2px 6px;cursor:pointer;font-weight:700}
+  .cat-add-sub:hover{background:#e6f5ed}
+  .card-subcats{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11px}
+  .sub-chip{display:inline-flex;align-items:center;gap:4px;background:#eef8f2;color:#17604f;border:1px solid #c5e3d3;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700}
+  .sub-chip button{border:0;background:transparent;color:#8d3434;cursor:pointer;font-size:11px;padding:0;line-height:1}
+  .sub-assign{border:1px solid var(--line);border-radius:8px;background:#fff;color:#2a6153;padding:3px 6px;font-size:10.5px;max-width:140px;cursor:pointer}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:var(--soft);border:1px solid var(--accent);flex:none}
+  .top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .star{border:1px solid #ecdcae;background:#fff9e9;color:#c2911f;border-radius:9px;min-width:36px;height:36px;cursor:pointer;font-size:22px;line-height:1;padding:0}
+  .star.on{background:#ffdf8a;color:#7a5400;border-color:#e6b34c}
+  .pill{font-size:11px;font-weight:800;color:var(--accent);background:var(--soft);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .card h3{margin:0;font-size:15px;line-height:1.5;font-weight:800}
+  .file{font-size:10.5px;color:#91a69e;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .move{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .move select{border:1px solid var(--line);border-radius:8px;background:#fff;color:#2a6153;padding:5px 7px;font-size:11px;max-width:140px;cursor:pointer}
+  .open{margin-top:auto;border:0;border-radius:10px;min-height:40px;cursor:pointer;background:#eef8f2;color:#17604f;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.18s ease}
+  .open:hover{background:var(--teal);color:#fff}
+  .open span{font-size:16px;line-height:1}
+  .empty{text-align:center;padding:44px 18px;background:#fff;border:1px dashed var(--line);border-radius:17px;color:var(--muted)}
+  .empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}
+  .empty .big{font-size:34px;display:block;margin-bottom:8px}
+
+  footer{text-align:center;padding:20px 20px 32px;color:#7f9a90;font-size:12px}
+  footer b{color:#4c756a}
+
+  /* ===== Viewer + toast ===== */
+  .viewer{position:fixed;inset:0;z-index:50;background:rgba(6,30,25,.72);display:flex;flex-direction:column;padding:14px}
+  .viewer[hidden]{display:none}
+  .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-radius:14px 14px 0 0;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .viewer-bar strong{display:block;font-size:13.5px}
+  .viewer-bar small{color:var(--muted);font-size:11px}
+  .viewer-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .vbtn{border:1px solid var(--line);border-radius:10px;background:#f4faf6;color:#1c5d4d;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;min-height:38px}
+  .vbtn:hover{background:#e3f3ea}
+  .vbtn.close{background:#173f35;color:#fff;border-color:#173f35}
+  .viewer iframe{flex:1;width:100%;border:0;background:#fff;border-radius:0 0 14px 14px}
+  body.locked{overflow:hidden}
+  .toast{position:fixed;z-index:80;bottom:18px;left:18px;background:#123e34;color:#fff;border-radius:11px;padding:11px 15px;font-size:12.5px;box-shadow:0 10px 28px rgba(0,0,0,.25);max-width:340px}
+  .toast[hidden]{display:none}
+  .toast.bad{background:#8d3434}
+
+  @media(max-width:850px){
+    .layout{grid-template-columns:1fr}
+    .cat-list{max-height:none;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+    .atom{width:96px;height:96px}
+  }
+  @media(max-width:520px){
+    .hero{padding:26px 14px 64px}
+    main{padding:0 10px 40px}
+    .grid{grid-template-columns:1fr}
+    .toolbar{align-items:stretch}
+    .search{max-width:none}
+    .viewer{padding:6px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow"><b></b> منصة المحاكاة التفاعلية</div>
+      <h1>محاكي العلوم</h1>
+      <p>مختبر رقمي مبسّط يقرّب الطالب من الظواهر العلمية. إعداد الأستاذ عبدالله عامر.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong id="statItems">0</strong><span>محاكٍ</span></div>
+        <div class="stat"><strong id="statCats">0</strong><span>فئة</span></div>
+        <div class="stat"><strong id="statFavs">0</strong><span>مفضلة</span></div>
+      </div>
+    </div>
+    <svg class="atom" viewBox="0 0 160 160" aria-hidden="true">
+      <g fill="none" stroke="#9fe3c4" stroke-width="2.2" opacity=".95">
+        <ellipse cx="80" cy="80" rx="66" ry="26"/>
+        <ellipse cx="80" cy="80" rx="66" ry="26" transform="rotate(60 80 80)"/>
+        <ellipse cx="80" cy="80" rx="66" ry="26" transform="rotate(120 80 80)"/>
+      </g>
+      <circle cx="80" cy="80" r="10" fill="#ffdd9a"/>
+      <circle cx="139" cy="68" r="5.5" fill="#8ee0bd"/>
+      <circle cx="44" cy="126" r="5.5" fill="#8ee0bd"/>
+      <circle cx="45" cy="33" r="5.5" fill="#8ee0bd"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+    <aside class="panel" id="sidebar">
+      <div class="side-head">
+        <h2>الفئات</h2>
+      </div>
+      <div class="quick">
+        <button id="quickAll" type="button">كل المحاكيات <small id="qAllN">0</small></button>
+        <button id="quickFav" type="button">★ المفضلة <small id="qFavN">0</small></button>
+      </div>
+      <div class="cat-title">اختر فئة</div>
+      <div class="cat-list" id="catList"></div>
+
+      <div class="manage" id="manage" hidden>
+        <div class="side-head"><h2 style="font-size:13px">إدارة الفئات</h2></div>
+        <div class="add-row">
+          <input id="newCat" type="text" placeholder="اسم فئة جديدة" maxlength="40">
+          <button id="addCat" type="button">إضافة</button>
+        </div>
+        <div class="manage-list" id="manageList"></div>
+      </div>
+      <button class="mini" id="manageToggle" type="button" style="width:100%;margin-top:12px" hidden>إدارة الفئات والترتيب</button>
+    </aside>
+
+    <section class="content">
+      <div class="panel">
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="search" type="search" placeholder="ابحث باسم المحاكي..." autocomplete="off">
+          </label>
+          <label class="sortbox">ترتيب
+            <select id="sort">
+              <option value="default">الافتراضي</option>
+              <option value="title">بالاسم أبجدياً</option>
+              <option value="newest">الأحدث تعديلاً</option>
+              <option value="category">حسب الفئة</option>
+            </select>
+          </label>
+          <button class="mini" id="refreshBtn" type="button" title="إعادة قراءة الملفات">تحديث ↻</button>
+        </div>
+        <div class="tip" id="tip" hidden>
+          <span>💡</span>
+          <div>لتغيير فئة محاكٍ، اختر الفئة من قائمة «نقل إلى» أسفل البطاقة. شغّل <b>start.bat</b> لتفعيل النقل وإضافة الفئات وحذفها، فتُقرأ الملفات من جديد بعد كل تحديث.</div>
+        </div>
+      </div>
+
+      <div class="fav-title" id="favHead" hidden>
+        <h2>★ المفضلة</h2><span>تظهر دائماً في المقدمة</span>
+      </div>
+      <div class="grid" id="favGrid"></div>
+
+      <div class="section-head">
+        <h2 id="sectionTitle">كل المحاكيات</h2>
+        <span id="resultCount"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="big">🔍</span>
+        <b>لا توجد محاكيات هنا بعد</b>
+        <span>أضف ملف HTML داخل مجلد الفئة المناسب، ثم حدّث الصفحة.</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>محاكي العلوم &bull; الأستاذ عبدالله عامر &bull; <b>تعلّم بالتجربة</b></footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="عرض المحاكي">
+  <div class="viewer-bar">
+    <div><strong id="viewerTitle">المحاكي</strong><small id="viewerCat"></small></div>
+    <div class="viewer-actions">
+      <a class="vbtn" id="viewerNew" href="#" target="_blank" rel="noopener">فتح في تبويب جديد ↗</a>
+      <button class="vbtn close" id="viewerClose" type="button">إغلاق ✕</button>
+    </div>
+  </div>
+  <iframe id="viewerFrame" title="المحاكي التفاعلي"></iframe>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="_tools/simulators.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var DEFAULT_CATS = ["علوم","فيزياء","احياء","جيولوجيا"];
+  var STYLE = {
+    "علوم":{icon:"🧪",color:"#2c6ea8",soft:"#eaf3fb"},
+    "فيزياء":{icon:"⚛️",color:"#7b4fb3",soft:"#f3ecfb"},
+    "احياء":{icon:"🧬",color:"#146456",soft:"#e7f5ed"},
+    "جيولوجيا":{icon:"🪨",color:"#a3652b",soft:"#fbf1e6"}
+  };
+  var FALLBACK = {icon:"🔬",color:"#146456",soft:"#e7f5ed"};
+  var SERVER = location.protocol !== "file:";
+
+  function loadJson(key, fallback){
+    try{
+      var v = JSON.parse(localStorage.getItem(key) || "null");
+      return v !== null ? v : fallback;
+    }catch(e){ return fallback; }
+  }
+
+  var state = {
+    data: window.SIMULATOR_DATA || {categories:DEFAULT_CATS.slice(),items:[],order:[]},
+    mode: "all",
+    selected: {},
+    selectedSubcats: {},
+    subcats: loadJson("sim_subcats", {}),
+    itemSubcats: loadJson("sim_item_subcats", {}),
+    query: "",
+    sort: "default",
+    favorites: loadJson("sim_favorites", [])
+  };
+  if(!Array.isArray(state.favorites)) state.favorites = [];
+  if(!state.subcats || typeof state.subcats !== "object") state.subcats = {};
+  if(!state.itemSubcats || typeof state.itemSubcats !== "object") state.itemSubcats = {};
+
+  var $ = function(id){return document.getElementById(id);};
+  var toastTimer = null;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function notify(text,bad){
+    var el = $("toast");
+    el.textContent = text;
+    el.className = "toast" + (bad ? " bad" : "");
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){el.hidden = true;},3200);
+  }
+
+  function saveFav(){
+    try{localStorage.setItem("sim_favorites",JSON.stringify(state.favorites));}catch(e){}
+  }
+  function saveSubcats(){
+    try{localStorage.setItem("sim_subcats",JSON.stringify(state.subcats));}catch(e){}
+  }
+  function saveItemSubcats(){
+    try{localStorage.setItem("sim_item_subcats",JSON.stringify(state.itemSubcats));}catch(e){}
+  }
+  function subcatsOf(cat){
+    return Array.isArray(state.subcats[cat]) ? state.subcats[cat] : [];
+  }
+  function itemSubsOf(file){
+    return Array.isArray(state.itemSubcats[file]) ? state.itemSubcats[file] : [];
+  }
+  function addSubcat(cat, name){
+    name = (name || "").trim();
+    if(!name) return;
+    if(!Array.isArray(state.subcats[cat])) state.subcats[cat] = [];
+    if(state.subcats[cat].indexOf(name) === -1){
+      state.subcats[cat].push(name);
+      saveSubcats();
+      renderAll();
+      notify("تمت إضافة التصنيف «" + name + "»");
+    }
+  }
+  function deleteSubcat(cat, name){
+    if(!Array.isArray(state.subcats[cat])) return;
+    state.subcats[cat] = state.subcats[cat].filter(function(x){return x !== name;});
+    delete state.selectedSubcats[cat + "::" + name];
+    Object.keys(state.itemSubcats).forEach(function(f){
+      state.itemSubcats[f] = (state.itemSubcats[f] || []).filter(function(x){return x !== name;});
+    });
+    saveSubcats();
+    saveItemSubcats();
+    renderAll();
+  }
+  function assignSubcat(file, name){
+    if(!name) return;
+    if(!Array.isArray(state.itemSubcats[file])) state.itemSubcats[file] = [];
+    if(state.itemSubcats[file].indexOf(name) === -1){
+      state.itemSubcats[file].push(name);
+      saveItemSubcats();
+      renderCards();
+    }
+  }
+  function unassignSubcat(file, name){
+    if(!Array.isArray(state.itemSubcats[file])) return;
+    state.itemSubcats[file] = state.itemSubcats[file].filter(function(x){return x !== name;});
+    saveItemSubcats();
+    renderCards();
+  }
+  function pruneFav(){
+    var before = state.favorites.length;
+    state.favorites = state.favorites.filter(function(f){
+      return items().some(function(it){return it.file === f;});
+    });
+    if(state.favorites.length !== before) saveFav();
+  }
+  function isFav(file){return state.favorites.indexOf(file) !== -1;}
+  function toggleFav(file){
+    var i = state.favorites.indexOf(file);
+    if(i === -1) state.favorites.push(file); else state.favorites.splice(i,1);
+    saveFav();
+    renderAll();
+  }
+
+  function items(){return state.data.items || [];}
+  function cats(){
+    var list = state.data.categories || [];
+    var order = state.data.order || [];
+    var out = [];
+    order.forEach(function(c){if(list.indexOf(c) !== -1 && out.indexOf(c) === -1) out.push(c);});
+    DEFAULT_CATS.concat(list).forEach(function(c){if(list.indexOf(c) !== -1 && out.indexOf(c) === -1) out.push(c);});
+    return out;
+  }
+  function styleOf(c){return STYLE[c] || FALLBACK;}
+  function countOf(c){return items().filter(function(it){return it.category === c;}).length;}
+
+  function selectedCats(){return Object.keys(state.selected).filter(function(c){return state.selected[c];});}
+  function selectedSubKeys(){return Object.keys(state.selectedSubcats).filter(function(k){return state.selectedSubcats[k];});}
+
+  function filtered(){
+    var list = items();
+    var sel = selectedCats();
+    var subKeys = selectedSubKeys();
+    if(sel.length || subKeys.length){
+      list = list.filter(function(it){
+        if(state.selected[it.category]) return true;
+        var subs = itemSubsOf(it.file);
+        return subs.some(function(s){return !!state.selectedSubcats[it.category + "::" + s];});
+      });
+    }
+    if(state.query){
+      var q = state.query;
+      list = list.filter(function(it){
+        var subs = itemSubsOf(it.file).join(" ");
+        return (it.title + " " + it.name + " " + it.category + " " + it.file + " " + subs).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    if(state.mode === "fav") list = list.filter(function(it){return isFav(it.file);});
+    return sorted(list);
+  }
+
+  function sorted(list){
+    var a = list.slice();
+    if(state.sort === "title"){
+      a.sort(function(x,y){return String(x.title).localeCompare(String(y.title),"ar");});
+    }else if(state.sort === "newest"){
+      a.sort(function(x,y){return (y.modified||0) - (x.modified||0);});
+    }else if(state.sort === "category"){
+      var order = cats();
+      a.sort(function(x,y){
+        return (order.indexOf(x.category) - order.indexOf(y.category)) ||
+          String(x.title).localeCompare(String(y.title),"ar");
+      });
+    }
+    return a;
+  }
+
+  function renderSidebar(){
+    $("quickAll").className = state.mode === "all" && !selectedCats().length && !selectedSubKeys().length ? "on" : "";
+    $("quickFav").className = state.mode === "fav" ? "on" : "";
+    $("qAllN").textContent = items().length;
+    $("qFavN").textContent = state.favorites.filter(function(f){
+      return items().some(function(it){return it.file === f;});
+    }).length;
+
+    $("catList").innerHTML = cats().map(function(c){
+      var on = !!state.selected[c];
+      var subs = subcatsOf(c);
+      var subsHtml = subs.map(function(s){
+        var key = c + "::" + s;
+        var subOn = !!state.selectedSubcats[key];
+        return '<div class="subcat-row' + (subOn ? ' on' : '') + '" data-subkey="' + esc(key) + '">' +
+          '<input type="checkbox" ' + (subOn ? 'checked' : '') + ' tabindex="-1">' +
+          '<span class="nm">' + esc(s) + '</span>' +
+          '<button type="button" class="del-sub" data-delsub="' + esc(key) + '" title="حذف التصنيف">✕</button>' +
+        '</div>';
+      }).join("");
+      return '<div class="cat-group">' +
+        '<div class="cat-row' + (on ? ' on' : '') + '" data-cat="' + esc(c) + '">' +
+          '<input type="checkbox" ' + (on ? 'checked' : '') + ' tabindex="-1">' +
+          '<span class="ic">' + styleOf(c).icon + '</span>' +
+          '<span class="nm">' + esc(c) + '</span>' +
+          '<button type="button" class="cat-add-sub" data-addsub="' + esc(c) + '" title="إضافة تصنيف شخصي داخل ' + esc(c) + '">+ تصنيف</button>' +
+          '<span class="n">' + countOf(c) + '</span>' +
+        '</div>' +
+        (subsHtml ? '<div class="subcat-list">' + subsHtml + '</div>' : '') +
+      '</div>';
+    }).join("");
+
+    if(SERVER){
+      $("manageList").innerHTML = cats().map(function(c,i,arr){
+        return '<div class="manage-row">' +
+          '<span class="nm">' + styleOf(c).icon + ' ' + esc(c) + ' (' + countOf(c) + ')</span>' +
+          '<button type="button" data-up="' + esc(c) + '" title="لأعلى" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+          '<button type="button" data-down="' + esc(c) + '" title="لأسفل" ' + (i === arr.length-1 ? 'disabled' : '') + '>↓</button>' +
+          '<button type="button" class="del" data-del="' + esc(c) + '" title="حذف الفئة وكل محاكياتها">✕</button>' +
+        '</div>';
+      }).join("");
+    }
+  }
+
+  function cardHtml(it){
+    var s = styleOf(it.category);
+    var fav = isFav(it.file);
+    var options = cats().map(function(c){
+      return '<option value="' + esc(c) + '"' + (c === it.category ? ' selected' : '') + '>' + esc(c) + '</option>';
+    }).join("");
+    var catSubs = subcatsOf(it.category);
+    var itemSubs = itemSubsOf(it.file);
+    var chipsHtml = itemSubs.map(function(sub){
+      return '<span class="sub-chip">' + esc(sub) +
+        '<button type="button" data-unassign="' + esc(it.file) + '" data-subname="' + esc(sub) + '" title="إزالة التصنيف">✕</button></span>';
+    }).join("");
+    var availSubs = catSubs.filter(function(sub){return itemSubs.indexOf(sub) === -1;});
+    var assignHtml = availSubs.length ?
+      '<select class="sub-assign" data-assign="' + esc(it.file) + '">' +
+        '<option value="">+ تصنيف...</option>' +
+        availSubs.map(function(sub){return '<option value="' + esc(sub) + '">' + esc(sub) + '</option>';}).join("") +
+      '</select>' : '';
+    return '<article class="card" style="--accent:' + s.color + ';--soft:' + s.soft + '">' +
+      '<div class="card-thumb" data-file="' + esc(it.file) + '" data-title="' + esc(it.title) + '" data-cat="' + esc(it.category) + '" data-thumb-src="' + esc(it.file) + '" title="اضغط لتشغيل المحاكي">' +
+        '<span class="thumb-fallback" aria-hidden="true">' + s.icon + '</span>' +
+      '</div>' +
+      '<div class="card-top">' +
+        '<h3 style="flex:1">' + esc(it.title) + '</h3>' +
+        '<div class="top-actions">' +
+          '<button class="star' + (fav ? ' on' : '') + '" type="button" data-star="' + esc(it.file) + '" aria-label="المفضلة" title="المفضلة">' + (fav ? '★' : '☆') + '</button>' +
+          '<span class="pill">' + esc(it.category) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card-subcats">' + chipsHtml + assignHtml + '</div>' +
+      '<div class="file" title="' + esc(it.file) + '">' + esc(it.file) + '</div>' +
+      (SERVER ? '<label class="move">نقل إلى <select data-move="' + esc(it.file) + '">' + options + '</select></label>' : '') +
+      '<button class="open" type="button" data-file="' + esc(it.file) + '" data-title="' + esc(it.title) + '" data-cat="' + esc(it.category) + '">تشغيل المحاكي <span aria-hidden="true">←</span></button>' +
+    '</article>';
+  }
+
+  var thumbObserver = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      var box = entry.target;
+      thumbObserver.unobserve(box);
+      if(box.querySelector("iframe")) return;
+      var src = box.getAttribute("data-thumb-src");
+      if(!src) return;
+      var ifr = document.createElement("iframe");
+      ifr.loading = "lazy";
+      ifr.tabIndex = -1;
+      ifr.setAttribute("aria-hidden", "true");
+      ifr.src = src;
+      box.appendChild(ifr);
+    });
+  }, {rootMargin: "120px"}) : null;
+
+  function observeThumbs(){
+    if(!thumbObserver) return;
+    document.querySelectorAll(".card-thumb[data-thumb-src]").forEach(function(el){
+      thumbObserver.observe(el);
+    });
+  }
+
+  function renderCards(){
+    var list = filtered();
+    var favs = state.mode === "all" ? list.filter(function(it){return isFav(it.file);}) : [];
+    var rest = state.mode === "all" ? list.filter(function(it){return !isFav(it.file);}) : list;
+
+    $("favHead").hidden = favs.length === 0;
+    $("favGrid").innerHTML = favs.map(cardHtml).join("");
+    $("grid").innerHTML = rest.map(cardHtml).join("");
+    $("empty").hidden = list.length !== 0;
+
+    var selCount = selectedCats().length + selectedSubKeys().length;
+    var label = state.mode === "fav" ? "المفضلة" :
+      (favs.length ? "بقية المحاكيات" : (selCount ? "الفئات والتصنيفات المختارة" : "كل المحاكيات"));
+    $("sectionTitle").textContent = label;
+    $("resultCount").textContent = list.length + " من " + items().length + " محاكٍ";
+    $("statItems").textContent = items().length;
+    $("statCats").textContent = cats().length;
+    $("statFavs").textContent = $("qFavN").textContent;
+    observeThumbs();
+  }
+
+  function renderAll(){renderSidebar();renderCards();}
+
+  function openViewer(file,title,cat){
+    $("viewerTitle").textContent = title;
+    $("viewerCat").textContent = cat;
+    $("viewerNew").href = file;
+    $("viewerFrame").src = file;
+    $("viewer").hidden = false;
+    document.body.classList.add("locked");
+  }
+  function closeViewer(){
+    $("viewer").hidden = true;
+    $("viewerFrame").src = "about:blank";
+    document.body.classList.remove("locked");
+  }
+
+  function post(path,body){
+    return fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){return r.json();});
+  }
+  function refreshData(){
+    if(!SERVER) return Promise.resolve();
+    return fetch("/api/simulators",{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(d){state.data = d; pruneFav(); renderAll();});
+  }
+  function applyResult(res,okMsg){
+    if(res && res.ok && res.data){state.data = res.data; pruneFav(); renderAll(); notify(okMsg);}
+    else notify((res && res.error) || "تعذّر تنفيذ الطلب",true);
+  }
+  function moveFile(sel){
+    var oldFile = sel.getAttribute("data-move");
+    var cat = sel.value;
+    post("/api/move",{file:oldFile,category:cat}).then(function(res){
+      if(res && res.ok){
+        var i = state.favorites.indexOf(oldFile);
+        if(i !== -1){
+          state.favorites[i] = "systems/" + cat + "/" + oldFile.split("/").pop();
+          saveFav();
+        }
+      }
+      applyResult(res,"تم نقل المحاكي إلى " + cat);
+    });
+  }
+  function moveOrder(cat,dir){
+    var order = cats();
+    var i = order.indexOf(cat);
+    var j = i + dir;
+    if(i < 0 || j < 0 || j >= order.length) return;
+    var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    post("/api/category/order",{order:order}).then(function(res){applyResult(res,"تم تغيير ترتيب الفئات");});
+  }
+
+  /* Sidebar */
+  $("quickAll").addEventListener("click",function(){
+    state.mode = "all";
+    state.selected = {};
+    state.selectedSubcats = {};
+    renderAll();
+  });
+  $("quickFav").addEventListener("click",function(){state.mode = "fav";renderAll();});
+  $("catList").addEventListener("click",function(e){
+    var addBtn = e.target.closest("[data-addsub]");
+    if(addBtn){
+      e.stopPropagation();
+      var cat = addBtn.getAttribute("data-addsub");
+      var name = window.prompt("أدخل اسم التصنيف الشخصي الجديد داخل فئة «" + cat + "»:");
+      if(name && name.trim()) addSubcat(cat, name.trim());
+      return;
+    }
+    var delBtn = e.target.closest("[data-delsub]");
+    if(delBtn){
+      e.stopPropagation();
+      var key = delBtn.getAttribute("data-delsub");
+      var parts = key.split("::");
+      if(parts.length >= 2){
+        var cName = parts[0], sName = parts.slice(1).join("::");
+        if(window.confirm("حذف التصنيف «" + sName + "» من المتصفح؟")) deleteSubcat(cName, sName);
+      }
+      return;
+    }
+    var subRow = e.target.closest(".subcat-row");
+    if(subRow){
+      var subKey = subRow.getAttribute("data-subkey");
+      if(e.target.tagName === "INPUT") state.selectedSubcats[subKey] = e.target.checked;
+      else state.selectedSubcats[subKey] = !state.selectedSubcats[subKey];
+      state.mode = "all";
+      renderAll();
+      return;
+    }
+    var row = e.target.closest(".cat-row");
+    if(!row) return;
+    var c = row.getAttribute("data-cat");
+    if(e.target.tagName === "INPUT"){state.selected[c] = e.target.checked;}
+    else {state.selected[c] = !state.selected[c];}
+    state.mode = "all";
+    renderAll();
+  });
+
+  $("manageToggle").addEventListener("click",function(){
+    var m = $("manage"); m.hidden = !m.hidden;
+  });
+  $("addCat").addEventListener("click",function(){
+    var name = $("newCat").value.trim();
+    if(!name){notify("اكتب اسم الفئة أولاً",true);return;}
+    post("/api/category/add",{name:name}).then(function(res){
+      if(res && res.ok){$("newCat").value="";applyResult(res,"تمت إضافة الفئة");}
+      else notify((res&&res.error)||"تعذّت الإضافة",true);
+    });
+  });
+  $("newCat").addEventListener("keydown",function(e){if(e.key === "Enter") $("addCat").click();});
+  $("manageList").addEventListener("click",function(e){
+    var b = e.target.closest("button");
+    if(!b) return;
+    if(b.hasAttribute("data-up")) moveOrder(b.getAttribute("data-up"),-1);
+    else if(b.hasAttribute("data-down")) moveOrder(b.getAttribute("data-down"),1);
+    else if(b.hasAttribute("data-del")){
+      var name = b.getAttribute("data-del");
+      if(window.confirm("سيُحذف مجلد الفئة «" + name + "» وكل المحاكيات داخله نهائياً. هل أنت متأكد؟")){
+        post("/api/category/delete",{name:name}).then(function(res){applyResult(res,"تم حذف الفئة ومحاكياتها");});
+      }
+    }
+  });
+
+  /* Content */
+  $("search").addEventListener("input",function(e){state.query = e.target.value.trim().toLowerCase();renderCards();});
+  $("sort").addEventListener("change",function(e){state.sort = e.target.value;renderCards();});
+  $("refreshBtn").addEventListener("click",function(){
+    refreshData().then(function(){notify("تمت إعادة قراءة الملفات");});
+  });
+
+  document.addEventListener("click",function(e){
+    var unassign = e.target.closest("[data-unassign]");
+    if(unassign){
+      unassignSubcat(unassign.getAttribute("data-unassign"), unassign.getAttribute("data-subname"));
+      return;
+    }
+    var star = e.target.closest("[data-star]");
+    if(star){toggleFav(star.getAttribute("data-star"));return;}
+    var open = e.target.closest("[data-file]");
+    if(open){
+      openViewer(open.getAttribute("data-file"),open.getAttribute("data-title"),open.getAttribute("data-cat"));
+      return;
+    }
+  });
+  $("grid").addEventListener("change",function(e){
+    var sel = e.target.closest("[data-move]");
+    if(sel){moveFile(sel);return;}
+    var assign = e.target.closest("[data-assign]");
+    if(assign && assign.value){assignSubcat(assign.getAttribute("data-assign"), assign.value);}
+  });
+  $("favGrid").addEventListener("change",function(e){
+    var sel = e.target.closest("[data-move]");
+    if(sel){moveFile(sel);return;}
+    var assign = e.target.closest("[data-assign]");
+    if(assign && assign.value){assignSubcat(assign.getAttribute("data-assign"), assign.value);}
+  });
+
+  $("viewerClose").addEventListener("click",closeViewer);
+  $("viewer").addEventListener("click",function(e){if(e.target === $("viewer")) closeViewer();});
+  document.addEventListener("keydown",function(e){if(e.key === "Escape" && !$("viewer").hidden) closeViewer();});
+
+  if(!SERVER) $("tip").hidden = false; else $("manageToggle").hidden = false;
+
+  renderAll();
+  refreshData().catch(function(){});
+})();
+</script>
+</body>
+</html>
