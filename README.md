@@ -1,12 +1,18 @@
 <div align="center">
 
-# 🧪 محاكي العلوم التفاعلي (Systems Simulation)
+# 🧪 محاكي العلوم التفاع
 
-**مختبر افتراضي متكامل يضم أكثر من ١٤٢ تجربة ومحاكاة علمية تفاعلية في الفيزياء، الكيمياء، الأحياء، العلوم، الرياضيات، والجيولوجيا.**
+لي (Systems Simulation)
 
-[![Live Demo](https://img.shields.io/badge/🌐_تجربة_الموقع_مباشرة-Live_Demo-0f766e?style=for-the-badge)](https://profabdalla.github.io/systems_simulation/)
-[![Simulations](https://img.shields.io/badge/المحاكيات-142%2B_تجربة-1d4ed8?style=for-the-badge)](#)
-[![Categories](https://img.shields.io/badge/الفئات-6_تخصصات-15803d?style=for-the-badge)](#)
+مختبر افتراضي متكامل يضم أكثر من ١٤٢ تجربة ومحاكاة علمية تفاعلية
+
+![Cover](assets/systems-simulation-cover.jpg)
+
+في الفيزياء، الكيمياء، الأحياء، العلوم، الرياضيات، والجيولوجيا.
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_it_now-0f766e?style=for-the-badge)](https://profabdalla.github.io/systems_simulation/)
+[![Simulations](https://img.shields.io/badge/Simulations-142%2B-1d4ed8?style=for-the-badge)](#)
+[![Categories](https://img.shields.io/badge/Categories-6_Subjects-15803d?style=for-the-badge)](#)
 
 👉 **[اضغط هنا لفتح الموقع وتجربة المحاكيات مباشرة](https://profabdalla.github.io/systems_simulation/)**
 
