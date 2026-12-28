@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي العلوم | الأستاذ عبدالله عامر</title>
+</head>
+<body>
+<p style="font-family:Tahoma,Arial,sans-serif;text-align:center;padding:40px">جارٍ تحميل محاكي العلوم…</p>
+<script>
+// Root entry point for GitHub Pages: load the app UI from _tools/index.html
+// while keeping the page at the repository root, so its relative paths
+// (_tools/simulators.js and systems/<category>/...) resolve correctly.
+fetch('_tools/index.html')
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function (html) { document.open(); document.write(html); document.close(); })
+  .catch(function () {
+    document.body.innerHTML = '<p style="font-family:Tahoma,Arial,sans-serif;text-align:center;padding:40px">تعذّر تحميل المحاكي. <a href="_tools/index.html">افتح صفحة المحاكي مباشرة</a></p>';
+  });
+</script>
+</body>
+</html>
